@@ -20,6 +20,7 @@ public class Cajero implements Runnable {
 
     @Override
     public void run() {
+        System.out.println(Thread.currentThread().getName() + " iniciando");
         try {
             Cliente cliente = cola.tomar();
             while (cliente != null) {

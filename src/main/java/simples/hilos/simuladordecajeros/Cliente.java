@@ -30,6 +30,6 @@ public class Cliente {
 
     @Override
     public String toString() {
-        return "Cliente#" + id;
+        return "Cliente #" + id;
     }
 }

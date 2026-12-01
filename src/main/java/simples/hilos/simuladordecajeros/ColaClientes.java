@@ -22,6 +22,7 @@ public class ColaClientes {
         if (cerrada) {
             throw new IllegalStateException("La cola ya esta cerrada");
         }
+        // System.out.println(Thread.currentThread().getName() + " generó un cliente");
         clientes.offer(cliente);
         notifyAll(); // puede haber varios cajeros esperando
     }
@@ -36,6 +37,7 @@ public class ColaClientes {
         while (clientes.isEmpty() && !cerrada) {
             wait();
         }
+        // System.out.println(Thread.currentThread().getName() + " recibió un cliente");
         return clientes.poll(); // null si esta vacia (caso: cerrada y vacia)
     }
 
