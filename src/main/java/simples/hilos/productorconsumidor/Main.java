@@ -9,7 +9,6 @@ public class Main {
 
         BufferAcotado buffer = new BufferAcotado(CAPACIDAD);
 
-        // Productores: como son Runnable, hay que envolverlos en un Thread.
         Productor[] productores = new Productor[NUM_PRODUCTORES];
         Thread[] hilosProductores = new Thread[NUM_PRODUCTORES];
         for (int i = 0; i < NUM_PRODUCTORES; i++) {
