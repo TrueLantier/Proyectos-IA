@@ -1,0 +1,15 @@
+id,nombre,email,fecha_alta,fecha_baja,saldo,estado,notas
+1,Ana Pérez,ana@mail.com,2023-01-15,,1500.50,ACTIVO,vip
+2,Luis Gómez,luis@mail.com,2022-06-01,2024-03-01,0,INACTIVO,
+3,"Marta, la Grande",marta@mail,2023-02-30,,200.999,ACTIVO,
+4,,pedro@mail.com,2023-05-10,,-50,ACTIVO,
+2,Luis Gómez,luis@mail.com,2022-06-01,2024-03-01,0,INACTIVO,
+5,Sofía Ruiz,sofia@mail.com,2023-07-01,2023-01-01,10.5,ACTIVO,
+1,Carlos Díaz,carlos@mail.com,2024-01-10,,300,ACTIVO,
+abc,Elena Mora,elena@mail.com,2023-09-09,,50,PENDIENTE,
+7,Julia,julia@mail.com,2023-10-10
+
+8,"Hugo "El Rápido" Vega",hugo@mail.com,2023-11-11,,75.00,SUSPENDIDO,
+9,Nombre larguísimo que supera el límite,nl@mail.com,2023-12-12,,5,ACTIVO,
+10,Rosa León,rosa@mail.com,2024-02-01,,1E3,ACTIVO,
+11,Iván Soto,ivan@mail.com,2024-03-03,,99999.99,activo,

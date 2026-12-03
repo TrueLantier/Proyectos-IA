@@ -1,0 +1,10 @@
+# columna    | tipo    | opciones (separadas por espacios)
+id           | INTEGER | required unique min=1
+nombre       | STRING  | required max_length=20
+email        | STRING  | pattern=^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$
+fecha_alta   | DATE    | required
+fecha_baja   | DATE    |
+saldo        | DECIMAL | min=0 max=100000 scale=2
+estado       | STRING  | required allowed=ACTIVO,INACTIVO,SUSPENDIDO
+
+@compare fecha_baja >= fecha_alta
