@@ -1,0 +1,5 @@
+id,nombre,email,fecha_alta,fecha_baja,saldo,estado,notas
+1,Ana Pérez,ana@mail.com,2023-01-15,,1500.50,ACTIVO,vip
+2,Luis Gómez,luis@mail.com,2022-06-01,2024-03-01,0,INACTIVO,
+3,Marta Ruiz,marta@mail.com,2023-02-10,,200.99,ACTIVO,
+4,Pedro Gil,pedro@mail.com,2023-05-10,,50,SUSPENDIDO,

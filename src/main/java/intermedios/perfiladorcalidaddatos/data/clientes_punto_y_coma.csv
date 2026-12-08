@@ -1,0 +1,4 @@
+id;nombre;email;fecha_alta;fecha_baja;saldo;estado
+1;Ana Pérez;ana@mail.com;2023-01-15;;1500.50;ACTIVO
+2;Luis Gómez;luis@mail.com;2022-06-01;2024-03-01;-5;INACTIVO
+2;Marta, la Grande;marta@mail.com;2023-02-10;;10;ACTIVO
