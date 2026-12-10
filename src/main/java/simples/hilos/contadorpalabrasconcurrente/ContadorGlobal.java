@@ -5,24 +5,26 @@ import java.util.HashMap;
 
 /**
  * Resultado compartido por todos los hilos.
- * HashMap NO es thread-safe, asi que TODO acceso pasa por metodos synchronized.
+ * HashMap NO es thread-safe, asi que TODO acceso pasa por métodos synchronized.
  */
 public class ContadorGlobal {
 
     private final HashMap<String, Integer> total = new HashMap<String, Integer>();
 
-    /** Suma un mapa parcial al global. Seccion critica corta: una vez por hilo. */
+    /** Suma un mapa parcial al global. Sección crítica corta: una vez por hilo. */
     public synchronized void fusionar(HashMap<String, Integer> parcial) {
         String[] claves = parcial.keySet().toArray(new String[0]);
-        for (int i = 0; i < claves.length; i++) {
-            String palabra = claves[i];
+        for (String palabra : claves) {
             int cantidadParcial = parcial.get(palabra);
-            Integer actual = total.get(palabra);
-            if (actual == null) {
+            total.merge(palabra, cantidadParcial, Integer::sum);
+            /*
+              Integer actual = total.get(palabra);
+              if (actual == null) {
                 total.put(palabra, cantidadParcial);
             } else {
                 total.put(palabra, actual + cantidadParcial);
             }
+             */
         }
     }
 
@@ -41,16 +43,16 @@ public class ContadorGlobal {
     public synchronized int totalPalabras() {
         String[] claves = total.keySet().toArray(new String[0]);
         int suma = 0;
-        for (int i = 0; i < claves.length; i++) {
-            suma += total.get(claves[i]);
+        for (String clave : claves) {
+            suma += total.get(clave);
         }
         return suma;
     }
 
-    /** Devuelve las n palabras mas frecuentes (empates: orden alfabetico). */
+    /** Devuelve las n palabras más frecuentes (empates: orden alfabético). */
     public synchronized String[] topN(int n) {
         String[] claves = total.keySet().toArray(new String[0]);
-        Arrays.sort(claves); // orden alfabetico => desempate determinista
+        Arrays.sort(claves); // orden alfabético => desempate determinista
         boolean[] usada = new boolean[claves.length];
         int limite = Math.min(n, claves.length);
         String[] resultado = new String[limite];
@@ -58,8 +60,7 @@ public class ContadorGlobal {
         for (int k = 0; k < limite; k++) {
             int mejor = -1;
             for (int i = 0; i < claves.length; i++) {
-                if (!usada[i] && (mejor == -1
-                        || total.get(claves[i]) > total.get(claves[mejor]))) {
+                if (!usada[i] && (mejor == -1 || total.get(claves[i]) > total.get(claves[mejor]))) {
                     mejor = i;
                 }
             }
@@ -75,8 +76,8 @@ public class ContadorGlobal {
             return false;
         }
         String[] claves = total.keySet().toArray(new String[0]);
-        for (int i = 0; i < claves.length; i++) {
-            if (total.get(claves[i]) != otro.cantidadDe(claves[i])) {
+        for (String clave : claves) {
+            if (total.get(clave) != otro.cantidadDe(clave)) {
                 return false;
             }
         }
