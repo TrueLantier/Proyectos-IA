@@ -27,7 +27,7 @@ public class Main {
             hilos[h].start();
         }
 
-        // join(): main espera a cada hilo. Ademas garantiza que main VE lo que escribieron.
+        // join(): main espera a cada hilo, demás garantiza que main VE lo que escribieron.
         for (int h = 0; h < numHilos; h++) {
             try {
                 hilos[h].join();
@@ -47,6 +47,6 @@ public class Main {
             System.out.println((i + 1) + ". " + top[i] + " -> " + concurrente.cantidadDe(top[i]));
         }
         System.out.println("Secuencial: " + msSecuencial + " ms | Concurrente: " + msConcurrente + " ms");
-        System.out.println("Resultados identicos: " + secuencial.igualA(concurrente));
+        System.out.println("Resultados idénticos: " + secuencial.igualA(concurrente));
     }
 }

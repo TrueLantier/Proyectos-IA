@@ -36,11 +36,11 @@ public class ContadorGlobal {
         return c;
     }
 
-    public synchronized int palabrasDistintas() {
+    public int palabrasDistintas() {
         return total.size();
     }
 
-    public synchronized int totalPalabras() {
+    public int totalPalabras() {
         String[] claves = total.keySet().toArray(new String[0]);
         int suma = 0;
         for (String clave : claves) {
@@ -50,7 +50,7 @@ public class ContadorGlobal {
     }
 
     /** Devuelve las n palabras más frecuentes (empates: orden alfabético). */
-    public synchronized String[] topN(int n) {
+    public String[] topN(int n) {
         String[] claves = total.keySet().toArray(new String[0]);
         Arrays.sort(claves); // orden alfabético => desempate determinista
         boolean[] usada = new boolean[claves.length];
