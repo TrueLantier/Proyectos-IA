@@ -1,4 +1,4 @@
-package simples.hilos.contadorpalabrasconcurrente.modifiación;
+package simples.hilos.contadorpalabrasconcurrente.modificación;
 
 import java.util.Arrays;
 import java.util.Map;

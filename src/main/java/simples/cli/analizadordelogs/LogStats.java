@@ -37,12 +37,7 @@ public class LogStats {
 
         if (entry.getLevel() == Level.ERROR) {
             errors.add(entry);
-            Integer current = errorsByComponent.get(entry.getComponent());
-            if (current == null) {
-                errorsByComponent.put(entry.getComponent(), 1);
-            } else {
-                errorsByComponent.put(entry.getComponent(), current + 1);
-            }
+            errorsByComponent.merge(entry.getComponent(), 1, Integer::sum);
         }
     }
 

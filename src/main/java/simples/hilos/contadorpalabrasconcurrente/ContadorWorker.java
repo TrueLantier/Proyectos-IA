@@ -1,6 +1,6 @@
 package simples.hilos.contadorpalabrasconcurrente;
 
-import simples.hilos.contadorpalabrasconcurrente.modifiación.ContadorGlobalConcurrente;
+import simples.hilos.contadorpalabrasconcurrente.modificación.ContadorGlobalConcurrente;
 
 import java.util.HashMap;
 

@@ -1,4 +1,4 @@
-package simples.hilos.contadorpalabrasconcurrente.modifiación;
+package simples.hilos.contadorpalabrasconcurrente.modificación;
 
 import simples.hilos.contadorpalabrasconcurrente.ContadorWorker;
 import simples.hilos.contadorpalabrasconcurrente.Corpus;

@@ -31,7 +31,7 @@ public class LogParser {
         String component = rest.substring(0, separator).trim();
         String message = rest.substring(separator + 3).trim();
         if (component.isEmpty()) {
-            throw new IllegalArgumentException("Componente vacio");
+            throw new IllegalArgumentException("Componente vacío");
         }
 
         LocalDateTime timestamp;
