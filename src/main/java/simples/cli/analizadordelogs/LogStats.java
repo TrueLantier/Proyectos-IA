@@ -33,7 +33,7 @@ public class LogStats {
 
     public void add(LogEntry entry) {
         validLines++;
-        countByLevel.put(entry.getLevel(), countByLevel.get(entry.getLevel()) + 1);
+        countByLevel.merge(entry.getLevel(), 1, Integer::sum);
 
         if (entry.getLevel() == Level.ERROR) {
             errors.add(entry);

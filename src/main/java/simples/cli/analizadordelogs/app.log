@@ -5,5 +5,7 @@
 2026-11-08 09:03:02 [ERROR] DatabaseService - Conexion rechazada
 esta linea esta rota
 2026-11-08 09:03:30 [INFO] AuthService - Usuario maria inicio sesion
+
+a a a a a
 2026-11-08 09:04:10 [ERROR] PaymentService - Timeout conectando con el proveedor
 2026-11-08 09:05:00 [FATAL] AuthService - Nivel desconocido
