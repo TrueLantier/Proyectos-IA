@@ -1,20 +1,22 @@
 package simples.cli.analizadordelogs;
 
 import java.io.IOException;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Map;
 
 public class Main {
+    private static final Path RUTA = Path.of("src/main/java/simples/cli/analizadordelogs/app.log");
 
-    public static void main(String[] args) {
-        Path file = Paths.get(args.length > 0 ? args[0] : "app.log");
+    static void main(String[] args) {
 
         try {
-            LogStats stats = new LogAnalyzer().analyze(file);
+            LogStats stats = new LogAnalyzer().analyze(RUTA);
             printReport(stats);
+        } catch (NoSuchFileException e) {
+            System.err.println("No existe el archivo: " + RUTA.toAbsolutePath());
         } catch (IOException e) {
-            System.err.println("No se pudo leer '" + file + "': " + e.getMessage());
+            System.err.println("No se pudo leer '" + RUTA + "': " + e);
         }
     }
 
