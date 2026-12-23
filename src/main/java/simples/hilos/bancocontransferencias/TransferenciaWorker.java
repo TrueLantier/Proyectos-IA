@@ -5,18 +5,15 @@ import java.util.Random;
 /**
  * Tarea que ejecuta cada hilo: realiza un numero fijo de transferencias aleatorias.
  *
- * Los contadores NO necesitan ser volatile ni atomicos: solo este hilo los escribe
- * y el main los lee DESPUES de join(), que establece una relacion happens-before
+ * Los contadores NO necesitan ser volatile ni atómicos: solo este hilo los escribe
+ * y el main los lee DESPUÉS de join(), que establece una relación happens-before
  * (todo lo que hizo el hilo es visible para quien le hace join).
  */
 public class TransferenciaWorker implements Runnable {
-
     private static final long MONTO_MAXIMO = 5000; // 50.00 en centavos
-
     private final Banco banco;
     private final int cantidadTransferencias;
     private final Random random = new Random();    // una instancia por hilo
-
     private int exitosas = 0;
     private int rechazadas = 0;
 

@@ -1,7 +1,6 @@
 package simples.hilos.bancocontransferencias;
 
 public class Main {
-
     private static final int NUM_CUENTAS = 5;
     private static final long SALDO_INICIAL = 100000;   // 1000.00
     private static final int NUM_HILOS = 8;
@@ -24,7 +23,7 @@ public class Main {
         }
 
         // Esperamos a que todos terminen. Si hubiera deadlock, el programa
-        // se quedaria colgado justo aqui.
+        // se quedaría colgado justo aquí.
         for (int i = 0; i < NUM_HILOS; i++) {
             hilos[i].join();
         }
@@ -41,10 +40,10 @@ public class Main {
         System.out.println("Transferencias exitosas:  " + exitosas);
         System.out.println("Transferencias rechazadas: " + rechazadas);
         System.out.println("Total antes:   " + formatear(totalAntes));
-        System.out.println("Total despues: " + formatear(totalDespues));
+        System.out.println("Total después: " + formatear(totalDespues));
         System.out.println(totalAntes == totalDespues
                 ? "OK: el dinero total se conserva."
-                : "ERROR: se perdio o creo dinero (condicion de carrera).");
+                : "ERROR: se perdió o creo dinero (condición de carrera).");
     }
 
     private static String formatear(long centavos) {

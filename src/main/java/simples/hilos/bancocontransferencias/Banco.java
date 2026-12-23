@@ -1,11 +1,10 @@
 package simples.hilos.bancocontransferencias;
 
 /**
- * Agrupa las cuentas y ofrece la operacion de transferencia.
- * Se usa un array simple porque el numero de cuentas es fijo.
+ * Agrupa las cuentas y ofrece la operación de transferencia.
+ * Se usa un array simple porque el número de cuentas es fijo.
  */
 public class Banco {
-
     private final CuentaBancaria[] cuentas;
 
     public Banco(int numeroCuentas, long saldoInicialPorCuenta) {
@@ -20,10 +19,10 @@ public class Banco {
     }
 
     /**
-     * Transfiere 'monto' centavos de una cuenta a otra, de forma atomica.
+     * Transfiere 'monto' centavos de una cuenta a otra, de forma atómica.
      *
      * @return true si se realizo; false si el origen no tenia fondos.
-     * @throws IllegalArgumentException si los parametros son invalidos.
+     * @throws IllegalArgumentException si los parámetros son inválidos.
      */
     public boolean transferir(int idOrigen, int idDestino, long monto) {
         if (monto <= 0) {
@@ -42,7 +41,7 @@ public class Banco {
 
         // CLAVE ANTI-DEADLOCK: siempre bloqueamos primero la cuenta de menor id,
         // sin importar cual sea origen o destino. Asi, dos hilos que hacen
-        // A->B y B->A piden los locks en el MISMO orden y nunca se esperan en circulo.
+        // A->B y B->A piden los locks en el MISMO orden y nunca se esperan en círculo.
         CuentaBancaria primera;
         CuentaBancaria segunda;
         if (origen.getId() < destino.getId()) {
@@ -53,9 +52,9 @@ public class Banco {
             segunda = origen;
         }
 
-        // Mantenemos AMBOS locks durante toda la operacion: ningun otro hilo
+        // Mantenemos AMBOS locks durante toda la operación: ningún otro hilo
         // puede ver (ni modificar) estas cuentas en un estado intermedio.
-        // Los metodos de CuentaBancaria tambien son synchronized, pero como el
+        // Los métodos de CuentaBancaria también son synchronized, pero como el
         // monitor es reentrante, el mismo hilo los vuelve a adquirir sin problema.
         synchronized (primera) {
             synchronized (segunda) {
@@ -70,12 +69,12 @@ public class Banco {
 
     /**
      * Suma de todos los saldos. Solo es fiable si no hay transferencias en curso
-     * (por ejemplo, despues de hacer join() a todos los hilos).
+     * (por ejemplo, después de hacer join() a todos los hilos).
      */
     public long saldoTotal() {
         long total = 0;
-        for (int i = 0; i < cuentas.length; i++) {
-            total += cuentas[i].getSaldo();
+        for (CuentaBancaria cuenta : cuentas) {
+            total += cuenta.getSaldo();
         }
         return total;
     }
