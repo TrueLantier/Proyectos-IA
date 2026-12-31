@@ -1,10 +1,8 @@
 package simples.hilos.estacionamientodecarros;
 
 public class Main {
-
-    public static void main(String[] args) throws InterruptedException {
+    static void main(String[] args) throws InterruptedException {
         Parking parking = new Parking(3);
-
         Monitor monitor = new Monitor(parking);
         monitor.start();
 

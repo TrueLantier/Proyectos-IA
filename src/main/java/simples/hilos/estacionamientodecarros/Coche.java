@@ -7,9 +7,7 @@ import java.util.Random;
  * no como se ejecuta. El hilo lo crea quien lo use.
  */
 public class Coche implements Runnable {
-
     private static final long ESPERA_MAX_MS = 2000;
-
     private final String matricula;
     private final Parking parking;
     private final Random azar = new Random(); // uno por coche: sin compartir estado
@@ -36,7 +34,7 @@ public class Coche implements Runnable {
             Thread.sleep(1000 + azar.nextInt(2000)); // tiempo estacionado
 
         } catch (InterruptedException e) {
-            // Restauramos el flag: quien nos interrumpio querra saberlo.
+            // Restauramos el flag: quien nos interrumpió querrá saberlo.
             Thread.currentThread().interrupt();
         } finally {
             // finally garantiza liberar la plaza aunque nos interrumpan
