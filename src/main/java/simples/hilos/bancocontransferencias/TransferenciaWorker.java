@@ -3,7 +3,7 @@ package simples.hilos.bancocontransferencias;
 import java.util.Random;
 
 /**
- * Tarea que ejecuta cada hilo: realiza un numero fijo de transferencias aleatorias.
+ * Tarea que ejecuta cada hilo: realiza un número fijo de transferencias aleatorias.
  *
  * Los contadores NO necesitan ser volatile ni atómicos: solo este hilo los escribe
  * y el main los lee DESPUÉS de join(), que establece una relación happens-before

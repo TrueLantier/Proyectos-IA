@@ -6,18 +6,17 @@ import java.util.Queue;
 import java.util.TreeMap;
 
 /**
- * Recurso compartido. TODO el estado mutable vive aqui y SOLO se toca
- * dentro de metodos synchronized, asi que hay un unico lock (this)
+ * Recurso compartido. TODO el estado mutable vive aquí y SOLO se toca
+ * dentro de métodos synchronized, asi que hay un único lock (this)
  * protegiendo todos los invariantes.
  */
 public class Parking {
-
     private final int capacidad;
 
     // Plazas libres en orden FIFO: poll() saca la primera, offer() devuelve una.
     private final Queue<Integer> plazasLibres = new LinkedList<Integer>();
 
-    // plaza -> matricula. TreeMap para que el toString salga ordenado por plaza.
+    // plaza -> matrícula. TreeMap para que el toString salga ordenado por plaza.
     private final Map<Integer, String> ocupadas = new TreeMap<Integer, String>();
 
     private int atendidos = 0;
@@ -31,15 +30,13 @@ public class Parking {
     }
 
     /**
-     * Intenta entrar. Espera como maximo maxEsperaMs.
-     * Devuelve el numero de plaza, o -1 si se agoto la espera.
+     * Intenta entrar. Espera como máximo maxEsperaMs.
+     * Devuelve el número de plaza, o -1 si se agotó la espera.
      */
-    public synchronized int entrar(String matricula, long maxEsperaMs)
-            throws InterruptedException {
-
+    public synchronized int entrar(String matricula, long maxEsperaMs) throws InterruptedException {
         long limite = System.currentTimeMillis() + maxEsperaMs;
 
-        // SIEMPRE while, nunca if: al despertar hay que re-comprobar la condicion
+        // SIEMPRE while, nunca if: al despertar hay que re-comprobar la condición
         // (otro coche pudo quedarse la plaza antes que nosotros, o fue un timeout).
         while (plazasLibres.isEmpty()) {
             long restante = limite - System.currentTimeMillis();
@@ -62,7 +59,7 @@ public class Parking {
         }
         plazasLibres.offer(plaza);
         // notifyAll y no notify: los que esperan tienen timeouts distintos y
-        // no controlamos cual despierta; que compitan y re-comprueben el while.
+        // no controlamos cuál despierta; que compitan y re-comprueben el while.
         notifyAll();
     }
 
@@ -71,7 +68,7 @@ public class Parking {
     }
 
     // Devuelve un String (inmutable) en vez de exponer las colecciones:
-    // si devolviera 'ocupadas', el monitor la leeria SIN lock.
+    // si devolviera 'ocupadas', el monitor la leería SIN lock.
     public synchronized String estado() {
         return "Ocupadas " + ocupadas + " | Libres " + plazasLibres
                 + " (" + ocupadas.size() + "/" + capacidad + ")";

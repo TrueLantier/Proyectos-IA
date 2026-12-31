@@ -40,7 +40,7 @@ public class Banco {
         CuentaBancaria destino = cuentas[idDestino];
 
         // CLAVE ANTI-DEADLOCK: siempre bloqueamos primero la cuenta de menor id,
-        // sin importar cual sea origen o destino. Asi, dos hilos que hacen
+        // sin importar cuál sea origen o destino. Asi, dos hilos que hacen
         // A->B y B->A piden los locks en el MISMO orden y nunca se esperan en círculo.
         CuentaBancaria primera;
         CuentaBancaria segunda;
